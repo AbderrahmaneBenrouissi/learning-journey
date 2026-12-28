@@ -1,2 +1,59 @@
-# learning-journey
-My daily learning journey in Cybersecurity, and programming languages
+# Learning Journey 🚀
+
+My daily learning journey in Cybersecurity, Networking, Linux, and Python.
+I document what I learn and practice every day through notes and small exercises.
+
+## 👨‍💻 About Me
+- Name: Abderrahmane Benrouissi
+- Started CyberForge learning path: ~28 days ago
+- Self-driven practice in Python, Linux, and Cybersecurity fundamentals
+- Improving my English to read documentation and write technical notes
+
+## ✅ Completed Modules (CyberForge)
+### Cybersecurity Fundamentals
+- [x] The CIA Triad
+- [x] Authentication, Authorization & Accounting (AAA)
+- [x] Threats, Vulnerabilities, Risks & Attacks
+- [x] Security Controls (Preventive, Detective, Corrective)
+- [x] Defense in Depth & Security Principles
+- [x] Cybersecurity Domains & Specialties
+
+### Cryptography
+- [x] Introduction to Cryptography
+- [x] Encoding and Hashing
+- [x] Encryption and Digital Signatures
+
+### Networking & Practical Labs
+- [x] Introduction to Networks
+- [x] Network Components
+- [x] Communication and Addressing
+- [x] Networking Frameworks and Models
+- [x] Routing and Switching
+- [x] DHCP
+- [x] NAT
+- [x] Famous Network Protocols
+- [x] Practice 1: Basic network topology with Cisco Packet Tracer
+- [x] Practice 2: Communication and Addressing
+- [x] Practice 3: Routing and Switching
+
+### Linux & System Administration
+- [x] Introduction to Linux
+- [x] Files and Directories
+- [x] Linux Terminal and Bash Scripting (1 & 2)
+- [x] Users and Groups (UID/GID)
+- [x] File Permissions (read / write / execute)
+- [x] Processes and Services
+- [x] Scheduled Tasks
+- [x] Network Configuration
+
+## 🐍 Python (Personal Practice)
+- [x] Strings and string operations
+- [ ] More Python basics and small scripts (in progress)
+
+## 🗂️ Repository Structure
+- `cybersecurity/` → Security fundamentals notes
+- `networking/` → Network notes and Packet Tracer practice
+- `linux/` → Linux commands and permission practice
+- `python/` → Python exercises and mini scripts
+
+> Note: All notes and scripts here are written or adapted by me for educational purposes only.
