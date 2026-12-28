@@ -6,7 +6,7 @@
 
 ## 📌 Basics
 - **Comments**: `# This is a comment`
-- **Variables**: `name = "Abderrahmane"`, `age = 20`
+- **Variables**: `name = "Abderrahmane"`, `age = 17`
 - **Data Types**: `str`, `int`, `float`, `bool`, `list`, `tuple`, `set`, `dict`
 
 ---
@@ -84,7 +84,7 @@ print("hello".replace("l", "x")) # "hexxo"
 > 💡 *Example*:
 ```python
 name = "Abderrahmane"
-age = 20
+age = 17
 print("My name is %s and I am %d" % (name, age))
 print("My name is {} and I am {}".format(name, age))
 print(f"My name is {name} and I am {age}")
