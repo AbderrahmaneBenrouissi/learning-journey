@@ -1,0 +1,123 @@
+# 📜 Scripting & Automation Lab
+
+> 📝 My personal summarized notes from the CyberForge Scripting & Automation lab, with simple examples to understand each concept.
+
+---
+
+## 📖 1. Reading and Running Scripts
+
+- **Scripts can enforce rules and checks** before giving a result. Reading the script reveals what arguments, conditions, or calculations are required.
+- **Positional arguments in bash** are referenced as `$1`, `$2`, etc., while `$#` counts how many were passed.
+  > 💡 *Example*: `if [ $# -ne 2 ]; then echo "Usage: $0 WORD NUMBER"; exit 1; fi` checks that two arguments were given.
+
+- **String and numeric comparisons in bash**:
+  - `=` for string equality: `[ "$1" = "word" ]`
+  - `-eq` for numeric equality: `[ "$2" -eq "$answer" ]`
+  - Arithmetic expansion: `answer=$((a * b))`
+
+---
+
+## 🛠️ 2. Debugging Bash Scripts
+
+- **Common bash mistakes** that break scripts:
+  - **Spaces around `=` in variable assignment**: `folder = /path` ❌ → `folder=/path` ✅
+  - **Missing `do` after `for`**: `for n in 1 2 3` ❌ → `for n in 1 2 3; do` ✅
+  - **Missing `fi` to close `if`**: every `if` must end with `fi` ✅
+
+- **Safe workspace**: when you cannot write to your home folder, create your own folder in `/tmp` and work there.
+  > 💡 *Example*: `mkdir -p /tmp/yourname && cd /tmp/yourname`
+
+- **Copy and repair**: copy scripts with `cp`, edit with `nano` or `vim`, and test your copy without touching the original.
+
+---
+
+## ➕ 3. Looping and Summing Numbers
+
+- **A loop can read many files automatically** and accumulate values in a variable.
+  > 💡 *Example*:
+  > ```bash
+  > total=0
+  > for i in $(seq 1 200); do
+  >   n=$(cat /path/$i.txt)
+  >   total=$((total + n))
+  > done
+  > echo "$total"
+  > ```
+
+- **One-liners with `awk` or `paste` are faster for summing columns**:
+  > 💡 *Example*: `awk '{s+=$1} END{print s}' /path/*.txt` or `cat /path/*.txt | paste -sd+ | bc`
+
+- **Command substitution** `$(command)` captures a command's output into a variable.
+  > 💡 *Example*: `n=$(cat file.txt)` stores the file's content in `n`.
+
+---
+
+## 🔄 4. Automating Brute-Force Checks
+
+- **A `for` loop can try every possible value** without typing commands manually.
+  > 💡 *Example*: `for code in $(seq 100 999); do ... done` tests all values in the range.
+
+- **Check output for success and stop early**:
+  > 💡 *Example*: `out=$(command "$code" 2>/dev/null); echo "$out" | grep -q "CyberForge{" && echo "$out" && break`
+  - `grep -q` checks silently (exit code only).
+  - `break` exits the loop at the first match.
+
+- **Speed up heavy loops with parallel execution**:
+  > 💡 *Example*: `seq 100 999 | xargs -P 20 -I{} sh -c 'command {}'` runs up to 20 attempts at once.
+
+---
+
+## 📊 5. Analyzing Logs with `awk`
+
+- **Inspect log format first** before filtering or counting.
+  > 💡 *Example*: `head -5 /path/logins.log` shows the field layout (e.g., date, time, result, username).
+
+- **Count occurrences by field using `awk` arrays**:
+  > 💡 *Example*:
+  > ```bash
+  > awk '$3 == "failed" {count[$4]++} END {for (u in count) print count[u], u}' /path/logins.log | sort -rn | head -1
+  > ```
+  - `$3 == "failed"` filters only failed attempts.
+  - `count[$4]++` increments the counter for that username.
+  - `sort -rn | head -1` returns the highest count.
+
+- **Counting matching lines quickly**:
+  > 💡 *Example*: `grep -c " failed " /path/logins.log`
+
+---
+
+## ⏰ 6. Cron Execution & Privilege Escalation
+
+- **cron jobs can run scripts as another user**, which gives those scripts that user's permissions.
+- **If a cron job runs every `.sh` from a writable folder and deletes it**, placing a script there executes it with the cron user's privileges and then removes it.
+  > 💡 *Example*: cron runs `/path/*.sh` as a privileged user → your script can copy a restricted file to a readable location in `/tmp`.
+
+- **Scripts run by cron print to nowhere you can see**, so write output to a file:
+  > 💡 *Example*:
+  > ```bash
+  > #!/bin/bash
+  > cat /restricted/flag.txt > /tmp/yourname-flag.txt
+  > chmod 644 /tmp/yourname-flag.txt
+  > ```
+
+- **Avoid collisions with other users**: include your own name in script and output filenames.
+  > 💡 *Example*: `yourname-tray.sh` and `/tmp/yourname-flag.txt`
+
+- **When `/tmp` and the tray folder cannot be listed**, you can still read a file directly by its exact name:
+  > 💡 *Example*: `cat /tmp/yourname-flag.txt`
+
+---
+
+## 🧠 Key Lessons
+
+- **Read scripts first**: arguments, arithmetic, and conditions tell you how to invoke them.
+- **Bash syntax**: no spaces around `=`; don't forget `do` and `fi`.
+- **Use `/tmp`** for personal scripts when home is read-only.
+- **Automate repetition** with `for`, `seq`, `awk`, and `xargs -P`.
+- **Analyze logs with `awk`** by field positions, then sort with `sort -rn | head`.
+- **cron + writable directory** is a classic privilege escalation path.
+- **Always name files uniquely** in shared `/tmp` and use `chmod 644` so you can read the output later.
+
+---
+
+> ✅ *Note*: These are my own summarized notes for educational purposes — no flags or direct lab answers included.
