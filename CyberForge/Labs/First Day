@@ -1,0 +1,66 @@
+# 🐧 First Day Lab
+
+> 📝 My personal summarized notes from the CyberForge "First Day Lab", with simple examples to understand each concept.
+
+---
+
+## 📂 Reading Files & Home Folder
+
+- **Your home folder** is where your user files live; the `~` symbol refers to it.
+  > 💡 *Example*: `pwd` shows where you are, `ls -la` lists everything, and `cat filename` prints a text file.
+
+---
+
+## 👻 Hidden Files (Dotfiles)
+
+- **Files starting with a dot (`.`)** do not appear in normal `ls`, but they exist and can be read.
+  > 💡 *Example*: `ls` hides `.note.txt`, while `ls -a` shows it and `cat .note.txt` reads it.
+
+---
+
+## ⚙️ Configuration Files & `/etc`
+
+- **On Linux, every kind of file has its own place**: configuration files live under `/etc`.
+  > 💡 *Example*: A program's settings file is usually found in `/etc/<program>/<program>.conf`.
+
+- **When `which` or `type` does not find a program**, search the filesystem or file contents.
+  > 💡 *Example*: `find / -iname '*name*' 2>/dev/null` searches by filename, while `grep -R "name" /etc /usr/local /opt 2>/dev/null` searches inside files.
+
+---
+
+## 🧭 Relative Paths
+
+- **A relative path** is built from your current folder. `..` means the parent folder.
+  > 💡 *Example*: Going up two levels uses `../../`, then entering a sibling folder uses `../../folder/file.txt`.
+
+- **Testing before answering**: always `cd` to the starting folder and `cat` the relative path to verify it works.
+
+---
+
+## 📊 Finding the Largest File
+
+- **Instead of opening files one by one**, sort them by size using a command-line tool.
+  > 💡 *Example*: `ls -lSh /path` sorts by human-readable size, `du -ah /path | sort -rh | head` ranks sizes, and `find /path -type f -printf '%s %p\n' | sort -rn | head` prints exact byte sizes.
+
+---
+
+## 🔍 Searching Inside Many Files
+
+- **`grep -r`** searches recursively inside every file in a folder without opening them manually.
+  > 💡 *Example*: `grep -r "pattern" /path` prints matching lines, and `grep -rl "pattern" /path` prints only the names of matching files.
+
+- **Pattern matching** can find a specific string (like a flag format) across hundreds of files instantly.
+  > 💡 *Example*: `grep -rl "CyberForge{" /srv/storage` finds the single relevant file among many decoys.
+
+---
+
+## 🛡️ Key Lessons
+
+- **Hidden files** are just dotfiles — use `ls -a`.
+- **System hierarchy**: configs in `/etc`, logs in `/var/log`, data in `/srv`.
+- **Relative navigation**: `..` moves up one directory level.
+- **Automation over manual work**: use `grep -r` for content search and `ls -S` / `du` / `find` for size checks.
+
+---
+
+> ✅ *Note*: These are my own summarized notes for educational purposes.
