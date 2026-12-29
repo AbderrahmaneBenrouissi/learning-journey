@@ -1,0 +1,107 @@
+# ⚙️ Processes & Network Lab
+
+> 📝 My personal summarized notes from the CyberForge Processes & Network lab, with simple examples to understand each concept.
+
+---
+
+## 🏃 1. Running Processes & Command-Line Secrets
+
+- **Every running program is a process** and can be viewed from the terminal.
+- **Arguments passed on the command line** can be visible to other users if you inspect the full command.
+  > 💡 *Example*: `ps auxww` shows all processes with their full command lines; `ps auxww | grep <name>` filters for a specific program.
+
+- **Avoid passing secrets as command-line arguments** because `ps` can expose them.
+  > 💡 *Example*: A process started with `--token secret` shows that token in the `COMMAND` column.
+
+---
+
+## 👨‍👦 2. Parent and Child Processes
+
+- **A process can start other processes**; the starter is the parent and the started one is the child.
+- Each process has a **PID** (process ID) and a **PPID** (parent process ID).
+  > 💡 *Example*: `pgrep -a <process-name>` finds the PID. Then `ps -o pid,ppid,cmd --ppid <PID>` lists the child processes started by it.
+
+- **Process trees help trace what a script or service launches**.
+  > 💡 *Example*: `pstree -p <PID>` or checking `/proc/<PID>/status` for `PPid` to follow the chain.
+
+---
+
+## 🛎️ 3. System Services
+
+- **A service is a background program managed by the system** (usually systemd), not always listed like a normal interactive process.
+- **Ask systemd for its status and logs**:
+  > 💡 *Example*: `systemctl status <service-name>` shows whether it is loaded, active, its description, and recent log entries. Fallback: `service <service-name> status`.
+
+- **Descriptions and logs often contain useful metadata** about the service.
+  > 💡 *Example*: `systemctl cat <service-name>` shows the unit file and its `Description=` field.
+
+---
+
+## ⏰ 4. cron Schedule (Five Fields)
+
+- **A cron line has 5 time fields** followed by the user and command:
+  1. Minute (0–59)
+  2. Hour (0–23)
+  3. Day of month (1–31)
+  4. Month (1–12)
+  5. Day of week (0–7, where 0 and 7 are Sunday, 1 is Monday, 5 is Friday)
+  > 💡 *Example*: `15 18 * * 5` means every Friday at 18:15 (6:15 PM), and no other time.
+
+- **`*` means "every"** for that field.
+  > 💡 *Example*: `* * * * *` runs every minute; `0 3 * * *` runs daily at 03:00.
+
+---
+
+## 📦 5. Scheduled Backups & Archives
+
+- **System-wide cron jobs are stored in `/etc/cron.d/`**.
+  > 💡 *Example*: `cat /etc/cron.d/*` or `ls -la /etc/cron.d/` to find scheduled scripts and their output paths.
+
+- **Read backup scripts to see where copies are saved**, then inspect the backup without touching the protected original.
+  > 💡 *Example*: `tar tzf /path/backup.tar.gz` lists archive contents; `tar xzf /path/backup.tar.gz -C /tmp/yourname` extracts it into your own folder in `/tmp`.
+
+- **World-readable backups can leak private data**, so permissions on backup files matter.
+  > 💡 *Example*: A backup created in `/var/backups` with `chmod 644` is readable by everyone.
+
+---
+
+## 📖 6. Local Name Resolution (`/etc/hosts`)
+
+- **The machine checks a local file before asking DNS** when resolving a hostname.
+- **Format**: `IP_ADDRESS   hostname`
+  > 💡 *Example*: `grep <hostname> /etc/hosts` or `cat /etc/hosts` finds the local IP mapped to a computer name.
+
+---
+
+## 🌐 7. DNS Server Configuration (`/etc/resolv.conf`)
+
+- **When a name is not in `/etc/hosts`, the system queries a DNS server**.
+- **The DNS server IP is configured in `/etc/resolv.conf`**.
+  > 💡 *Example*: `grep '^nameserver' /etc/resolv.conf` shows the DNS server IP address(es) the machine uses.
+
+---
+
+## 🖧 8. Network Interface & Netmask
+
+- **Network interfaces** (like `eth0`) have an IP address, a netmask, and a broadcast address.
+- **Check interface details**:
+  > 💡 *Example*: `ip addr show eth0` shows `inet <IP>/<prefix>` (e.g., `/16` or `/24`). Convert prefix or read `netmask` with `ifconfig eth0` if available, or use `ip -4 addr show eth0`.
+
+- **Prefix to dotted netmask**:
+  > 💡 *Example*: `/24` → `255.255.255.0`, `/16` → `255.255.0.0`, `/8` → `255.0.0.0`.
+
+---
+
+## 🧠 Key Lessons
+
+- **Processes**: `ps auxww` and `pgrep` reveal running programs and their arguments.
+- **Parent/Child**: Use `--ppid <PID>` to see what a process started.
+- **Services**: Use `systemctl status <name>` to query background services and logs.
+- **cron**: 5 fields = minute hour day month weekday; Friday is `5`.
+- **Backups**: Check `/etc/cron.d/` scripts, then list/extract archives with `tar tzf` / `tar xzf`.
+- **Names & DNS**: `/etc/hosts` for local names, `/etc/resolv.conf` for DNS servers.
+- **Network**: `ip addr show <iface>` for IP and netmask.
+
+---
+
+> ✅ *Note*: These are my own summarized notes for educational purposes — no flags or direct lab answers included.
