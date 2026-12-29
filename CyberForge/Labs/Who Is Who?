@@ -1,0 +1,86 @@
+# 🔐 Users & Permissions Lab
+
+> 📝 My personal summarized notes from the CyberForge Users & Permissions lab, with simple examples to understand each concept.
+
+---
+
+## 👤 User Accounts (`/etc/passwd`)
+
+- **Linux stores all user accounts in a readable text file**: `/etc/passwd`.
+- Each line represents one user and has 7 fields separated by `:`.
+  - Field 1: username
+  - Field 3: UID (user number)
+  - Field 5: description / GECOS (free text)
+  > 💡 *Example*: `cut -d: -f1,5 /etc/passwd` or `awk -F: '{print $1, $5}' /etc/passwd` displays usernames and their descriptions.
+
+---
+
+## 🪪 UID & Second Root Account
+
+- **Linux identifies administrators by UID, not by username.**
+- `root` always has UID `0`. Any other account with UID `0` has the same full power as root.
+  > 💡 *Example*: `awk -F: '$3 == 0 {print $1}' /etc/passwd` lists all accounts with UID 0.
+
+---
+
+## 👥 Groups & Access Control
+
+- **Every user belongs to one or more groups.** Permissions often depend on group membership.
+  > 💡 *Example*: `id` or `groups` shows your current UID, GID, and all groups your account is in.
+
+- **Check group ownership before reading protected notes**.
+  > 💡 *Example*: `ls -la /srv/lockers` shows which group owns each folder/file; only the matching group can read it.
+
+---
+
+## 🔢 Numeric File Permissions
+
+- **Permissions can be written symbolically** (`rw-r--r--`) **or numerically** (`644`).
+- Each group of 3 letters maps to numbers: `r = 4`, `w = 2`, `x = 1`, `- = 0`.
+  > 💡 *Example*: `rwxr-xr--` → `7 5 4` → `754`. `rw-r-----` → `6 4 0` → `640`.
+
+- **Commands to inspect permissions**:
+  > 💡 *Example*: `ls -l file` shows letters, `stat -c '%a %n' file` shows the 3-digit octal value directly.
+
+---
+
+## 🛂 sudo & Least Privilege
+
+- **sudo can delegate a single command as another user** without giving full root.
+- Always check what you are allowed to run first:
+  > 💡 *Example*: `sudo -l` lists rules like `(targetuser) NOPASSWD: /path/to/command`.
+
+- **Run the permitted command as the target user**:
+  > 💡 *Example*: `sudo -u targetuser /path/to/command /path/to/file`
+
+> 💡 *Lesson*: Read the exact command path in `sudo -l` and use `sudo -u` to act as that user only for that command.
+
+---
+
+## 🛡️ Protecting a File Properly (`chmod`, `chgrp`)
+
+- **Workspace**: If you cannot write to your home folder, create a folder with your name in `/tmp`.
+  > 💡 *Example*: `mkdir -p /tmp/yourname`
+
+- **Change group ownership and permissions**:
+  - `touch file` creates the file.
+  - `chgrp groupname file` sets the group.
+  - `chmod 640 file` sets: owner `rw` (6), group `r` (4), others `0`.
+  > 💡 *Example*: Testing a file with a validator: `sudo -u inspector inspect-key /tmp/yourname/key.txt`
+
+> 💡 *Lesson*: Security is about exact ownership + minimal permissions: owner read/write, group read-only, others nothing (`640`).
+
+---
+
+## 🧠 Key Lessons
+
+- **Accounts**: `/etc/passwd` is world-readable; field 3 = UID, field 5 = description.
+- **Admin power**: UID `0` = root-level power, regardless of username.
+- **Groups**: Use `id` and `ls -la` to match your groups to file permissions.
+- **Octal permissions**: `r=4, w=2, x=1`; use `stat -c '%a'` to verify.
+- **Delegated sudo**: Check `sudo -l`, then run with `sudo -u <user> <command>`.
+- **Least privilege**: `chgrp` + `chmod 640` protects a file while allowing only the right group to read.
+
+---
+
+> ✅ *Note*: These are my own summarized notes for educational purposes — no flags or direct lab answers included.
