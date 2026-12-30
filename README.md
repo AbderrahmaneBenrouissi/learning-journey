@@ -68,9 +68,13 @@ I document what I learn and practice every day through notes and small exercises
 ---
 
 ## 🐍 Python (Personal Practice)
-- [x] Strings and string operations
-- [ ] More Python basics and small scripts (in progress)
-
+## 🐍 Python
+- [01 - Strings](python/01-strings.md)
+- [02 - Lists, Tuples, Sets & Dictionaries](python/02-lists-tuples-sets.md)
+- [03 - Operators & Conditions](python/03-operators-and-conditions.md)
+- [04 - Loops](python/04-loops.md)
+- [05 - Functions](python/05-functions.md)
+- [06 - Files & Modules](python/06-files-and-modules.md)
 ---
 
 ## 🗂️ Repository Structure
